@@ -4,10 +4,9 @@ floop connects your AI development workflow to real user feedback.
 
 [![Docker Image](https://img.shields.io/badge/Docker%20Hub-marvintalk%2Ffloop-2496ed?logo=docker&logoColor=white)](https://hub.docker.com/r/marvintalk/floop)
 [![Public Site](https://img.shields.io/badge/Public%20Site-floop--server.vercel.app-111827)](https://floop-server.vercel.app)
-[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-agent--skill--floop-7c3aed)](https://github.com/lijma/agent-skill-floop)
 [![Enterprise License](https://img.shields.io/badge/Enterprise%20License-contact%20marvincs2005%40hotmail.com-0f766e)](mailto:marvincs2005@hotmail.com)
 
-Build with the [floop Agent Skill](https://github.com/lijma/agent-skill-floop), distribute prototypes as shareable links, and collect inline comments: no extra tools, no vendor lock-in.
+Upload any HTML prototype, share a link, and collect inline comments — right on the live UI. No extra tools, no vendor lock-in.
 
 floop Server is the review and feedback layer for teams that upload HTML prototypes, share review links, collect browser-native comments, and close the feedback loop before implementation moves forward.
 
@@ -129,40 +128,48 @@ Optional production integrations:
 
 ```mermaid
 flowchart TD
-  Start[What do you need?] --> Prototype[Build enterprise-grade prototypes]
-  Start --> Feedback[Get feedback quickly]
+  Start[What do you need?] --> Upload[Upload & review HTML prototypes]
+  Start --> Feedback[Get structured feedback fast]
   Start --> Control[Need data and infra control]
-  Prototype --> Skill[Use agent-skill-floop]
-  Skill --> Upload[Upload prototype builds]
-  Upload --> Review[Review in floop Server]
-  Feedback --> SaaS[Use floop Server SaaS]
-  Control --> SelfHost[Self-host floop Server]
+  Upload --> SaaS[Use floop Server SaaS]
+  Upload --> SelfHost[Self-host floop Server]
+  Feedback --> SaaS
+  Control --> SelfHost
   Control --> Enterprise[Request Enterprise license]
 ```
 
-## Companion Project: agent-skill-floop
+## How to Upload
 
-[agent-skill-floop](https://github.com/lijma/agent-skill-floop) complements floop Server.
+floop Server accepts any HTML prototype. Choose the upload path that fits your workflow:
 
-| Need | Use |
-|---|---|
-| Generate enterprise-grade HTML prototypes with an AI coding agent | `agent-skill-floop` |
-| Share generated prototypes and collect structured feedback | floop Server |
-| Move from prototype iteration to review workflow | Use both together |
+### Use Case 1: AI-Generated Prototypes (fdesign)
 
-Typical workflow:
+Build with [fdesign](https://github.com/lijma/fdesign) — the AI-native prototype toolkit with design tokens, components, and journey checks. fdesign's agent skill automatically creates version containers and uploads via [floop-client](https://github.com/lijma/floop-client).
 
-```mermaid
-flowchart LR
-  Idea[Product idea or requirement] --> Skill[agent-skill-floop]
-  Skill --> Prototype[Enterprise-grade HTML prototype]
-  Prototype --> Upload[Upload to floop Server]
-  Upload --> Review[Share link and collect feedback]
-  Review --> Iterate[Revise prototype or implementation]
-  Iterate --> Skill
+```text
+fdesign build → floop-client upload → floop Server review
 ```
 
-Use `agent-skill-floop` when the main problem is producing a high-quality prototype. Use floop Server when the main problem is getting feedback, managing review state, and keeping prototype assets under control.
+### Use Case 2: AI-Generated Decks (fppt)
+
+Build presentations with [fppt](https://github.com/lijma/fppt) — the AI-native deck toolkit with MECE outlines, themes, and authored presentation UI. fppt's agent skill packages decks and uploads via floop-client.
+
+```text
+fppt build → floop-client upload → floop Server review
+```
+
+### Use Case 3: Manual Upload
+
+Don't use fdesign or fppt? No problem. Upload any HTML prototype directly through the floop Server web UI or API:
+
+- **Web UI**: Create a project, drag-and-drop your HTML files, and share the review link.
+- **API**: Use the REST API to script uploads from any build pipeline — CI/CD, custom scripts, or other AI tools.
+
+```text
+Any HTML prototype → floop Server upload → share link → collect feedback
+```
+
+> **floop-client** is the CLI bridge for automated uploads. It's bundled with fdesign and fppt agent skills, but floop Server itself is artifact-agnostic — it reviews whatever HTML you give it.
 
 ## Supported Scenarios
 
@@ -207,5 +214,10 @@ Open an issue when you want to discuss:
 
 - Public site: [https://floop-server.vercel.app](https://floop-server.vercel.app)
 - Docker Hub: [marvintalk/floop](https://hub.docker.com/r/marvintalk/floop)
-- Companion prototype skill: [agent-skill-floop](https://github.com/lijma/agent-skill-floop)
 - Enterprise license: [marvincs2005@hotmail.com](mailto:marvincs2005@hotmail.com)
+
+### Ecosystem
+
+- Prototype toolkit: [fdesign](https://github.com/lijma/fdesign)
+- Deck toolkit: [fppt](https://github.com/lijma/fppt)
+- Review-loop CLI: [floop-client](https://github.com/lijma/floop-client)
