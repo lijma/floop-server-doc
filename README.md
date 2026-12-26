@@ -1,54 +1,80 @@
-# floop Server
+# Floop Server
 
-floop connects your AI development workflow to real user feedback.
+**Connect real user feedback to your AI coding workflow.** Review an HTML build or a live website in the browser. Add Floop SDK to your app so users can point to a problem and testers can send exception reports. Each report stays with the version that produced it.
 
-[![Docker Image](https://img.shields.io/badge/Docker%20Hub-marvintalk%2Ffloop-2496ed?logo=docker&logoColor=white)](https://hub.docker.com/r/marvintalk/floop)
-[![Public Site](https://img.shields.io/badge/Public%20Site-floop--server.vercel.app-111827)](https://floop-server.vercel.app)
-[![Enterprise License](https://img.shields.io/badge/Enterprise%20License-contact%20marvincs2005%40hotmail.com-0f766e)](mailto:marvincs2005@hotmail.com)
+[Start a hosted project](https://floop-server.vercel.app) · [Run with Docker](#docker-hub-quick-start) · [Install the CLI](https://github.com/lijma/floop-client#quickstart) · [Try the SDK](https://github.com/lijma/floop-sdk#try-the-demo)
 
-Upload any HTML prototype, share a link, and collect inline comments — right on the live UI. No extra tools, no vendor lock-in.
+This repository is the public guide and [issue tracker](https://github.com/lijma/floop-server-doc/issues) for Floop Server.
 
-floop Server is the review and feedback layer for teams that upload HTML prototypes, share review links, collect browser-native comments, and close the feedback loop before implementation moves forward.
+## Choose a feedback workflow
 
-This repository is the public landing and feedback space for floop Server. Use issues for product feedback, deployment questions, and scenario requests.
+| What you have | What the reviewer does | Setup |
+| --- | --- | --- |
+| HTML prototype, exported slide deck or static site | Open a review link and comment on the page, a region or an element | Upload the HTML and assets. No SDK required. |
+| Deployed website | Review the live site at different viewport sizes and mark a location | Register an HTTPS URL. No SDK required. |
+| Web or Flutter app | Select an element, registered widget or region in the app. Consenting testers can also report errors. | Add [Floop SDK](https://github.com/lijma/floop-sdk) and a version-specific submission key. |
 
-## Why Teams Use It
+## Start a browser review
 
-| User pain | floop Server response |
-|---|---|
-| Feedback is scattered across screenshots, chat, docs, and meetings. | Keep comments on the live prototype. |
-| Reviewers talk about different prototype versions. | Attach feedback to a specific project, version, and page. |
-| External stakeholders need a low-friction review link. | Share browser-based preview links without forcing internal tooling. |
-| AI-generated UI prototypes need fast human review. | Upload generated builds and collect actionable feedback before the next iteration. |
-| Enterprise teams need control over assets and feedback data. | Run with your own database, object storage, auth, and infrastructure boundary. |
+1. Sign in to [Floop SaaS](https://floop-server.vercel.app) and create a project.
+2. Add a version. Choose static files for a reproducible build or an HTTPS URL for a running site.
+3. Open the owner preview. Choose **Share** to create or copy a project review link.
+4. Ask a reviewer to select **Add comment**, mark a location and describe what they expected.
 
-## Review Loop
+An existing project share link follows the newest ready version. Reviewers can switch versions while earlier comments stay attached to their original version. Uploading a build returns an owner `previewUrl`. It does not create a share link.
+
+A live URL can change independently of Floop. Use a deployment-specific URL to preserve what reviewers saw. If the site blocks embedding, open it in a new tab. Cross-origin pages restrict direct element inspection. For in-app element selection, integrate the SDK.
+
+Already building with [fdesign](https://github.com/lijma/fdesign) or [fppt](https://github.com/lijma/fppt)? Publish the generated HTML through [Floop CLI](https://github.com/lijma/floop-client#publish-a-version). The same workflow works with your own build pipeline.
+
+## Collect reports inside an app
+
+Imagine a boarding pass app. A traveler taps **Gate B12** and asks for a stronger boarding indicator. During testing, a seat change times out. Both reports appear under the same build, with different evidence.
+
+| Feedback from a user | Exception from a test session |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/lijma/floop-sdk/v0.2.0/docs/images/widget.png" width="210" alt="The traveler selects the gate and writes a suggestion"> | <img src="https://raw.githubusercontent.com/lijma/floop-sdk/v0.2.0/docs/images/timeout.png" width="250" alt="Only the approved fictional boarding pass appears in the timeout screenshot"> |
+| The app sends the message and selection bounds. | The collector sends the exception category, available stack locations and an optional screenshot. |
+
+[Run the Flutter demo locally](https://github.com/lijma/floop-sdk#try-the-demo) without an account. To send reports to a server, connect a ready version using the [Web](https://github.com/lijma/floop-sdk#web) or [Flutter](https://github.com/lijma/floop-sdk#flutter) guide. Your app controls the button, form and consent flow. Screenshots contain unmasked pixels. Only include a designated safe area.
+
+## How it works
 
 ```mermaid
-flowchart LR
-  A[Upload prototype build] --> B[Share review link]
-  B --> C[Review live UI in browser]
-  C --> D[Comment on page, region, or element]
-  D --> E[Triage with status, priority, assignee, due date]
-  E --> F[Resolve feedback or upload next version]
-  F --> B
-  D --> G[Feedback stays tied to version and page]
+flowchart TD
+  A[HTML build] --> R[Browser review]
+  B[Live HTTPS URL] --> R
+  R -->|UI comments| V[Floop Server · project and version]
+  C[Web or Flutter app] --> S[Floop SDK]
+  S -->|User feedback and opt-in errors| V
+  V -->|Owner access| L[Floop CLI]
+  L --> D[Developer or coding agent]
+  D --> F[Reproduce, fix and test]
+  F --> N[Publish a new version]
+  N -->|Verify the fix| O[Resolve the original report]
 ```
 
-## Deployment Shape
+The project owner can review all three types with [Floop CLI 2.2.0 or later](https://pypi.org/project/floop/). From a [linked workspace](https://github.com/lijma/floop-client#quickstart), replace `demo` with your local project name and `ver_example` with the affected server version ID.
 
-```mermaid
-flowchart TB
-  Reviewers[Designers, PMs, engineers, QA, clients] --> Browser[Shared review link]
-  Browser --> App[floop Server app]
-  App --> Image[Docker Hub image]
-  App --> DB[(PostgreSQL)]
-  App --> Store[(S3-compatible storage)]
-  App --> Auth[Admin, users, SSO/OIDC]
-  App --> API[API keys and upload workflows]
+```sh
+floop comments --project demo --version-id ver_example --json-output
 ```
 
-## Core Capabilities
+Look for `comment` (browser review), `feedback` (in-app report) and `error` (exception). Check `warnings` for missing sources. A project review link gives access to browser review. SDK evidence is available through the owner API.
+
+### Work with a coding agent
+
+Try this prompt in Codex or Claude Code with the [Floop skill](https://github.com/lijma/floop-client#use-with-a-coding-agent) installed.
+
+> Read unresolved reports for project demo, version ver_example. Identify the affected build, group repeated exceptions and reproduce one problem against the matching source. Add a regression test and propose a fix. Show me the evidence and test results before publishing or resolving anything.
+
+Server suggestions use rules based on the exception category. Your agent compares that evidence with your local source. After verifying the fix in a newer version, [resolve the original report](https://github.com/lijma/floop-client#review-and-resolve).
+
+## Deployment options
+
+Choose the hosted service for a quick start. For self-hosting, confirm that your chosen image supports the features you need, especially URL versions and the SDK feedback endpoints. Older images can support browser reviews alone.
+
+### Server capabilities
 
 | Area | Capabilities |
 |---|---|
@@ -62,14 +88,14 @@ flowchart TB
 
 ## Docker Hub Quick Start
 
-The published image is `marvintalk/floop:latest`.
+Choose a compatible [Docker Hub image](https://hub.docker.com/r/marvintalk/floop/tags). Set `FLOOP_IMAGE` to the full image name with a verified release tag. Prepare the database schema and bucket before starting the container.
 
 Run it with an existing PostgreSQL database and an existing S3-compatible bucket:
 
 ```bash
 docker run -d \
   --name floop \
-  -p 3000:3000 \
+  -p 127.0.0.1:3000:3000 \
   -e DATABASE_URL="postgres://user:password@your-db-host:5432/floop" \
   -e JWT_SECRET="your-random-secret-at-least-32-chars" \
   -e INITIAL_ADMIN_USERNAME="admin" \
@@ -78,7 +104,7 @@ docker run -d \
   -e S3_REGION="us-east-1" \
   -e S3_ACCESS_KEY_ID="your-key" \
   -e S3_SECRET_ACCESS_KEY="your-secret" \
-  marvintalk/floop:latest
+  "${FLOOP_IMAGE:?Set FLOOP_IMAGE to the selected image and tag}"
 ```
 
 For Cloudflare R2, MinIO, or another non-AWS S3-compatible provider, add:
@@ -93,10 +119,10 @@ Open `http://localhost:3000` and sign in with `INITIAL_ADMIN_USERNAME` and `INIT
 Stop the container:
 
 ```bash
-docker rm -f floop
+docker stop floop
 ```
 
-Production note: the runtime image starts the application. Prepare the database schema and storage bucket as part of your deployment process before rolling out a new container version.
+Keep credentials in a private environment file or a secret manager. Replace the sample values before use.
 
 ## Required Configuration
 
@@ -106,7 +132,7 @@ Production note: the runtime image starts the application. Prepare the database 
 | `JWT_SECRET` | Yes | Session token signing secret |
 | `INITIAL_ADMIN_USERNAME` | No | Initial admin username, defaults to `admin` |
 | `INITIAL_ADMIN_PASSWORD` | Yes | Initial admin password |
-| `S3_BUCKET` | Yes | Prototype asset bucket |
+| `S3_BUCKET` | Yes | Version assets and SDK evidence |
 | `S3_REGION` | Yes | Storage region |
 | `S3_ACCESS_KEY_ID` | Yes | Storage access key |
 | `S3_SECRET_ACCESS_KEY` | Yes | Storage secret key |
@@ -123,64 +149,6 @@ Optional production integrations:
 | `CLOUDFLARE_TURNSTILE_SECRET_KEY` | Turnstile server-side verification key |
 | `RESEND_API_KEY` | Outbound auth email provider |
 | `EMAIL_FROM` | Sender identity for auth emails |
-
-## Choose The Right Path
-
-```mermaid
-flowchart TD
-  Start[What do you need?] --> Upload[Upload & review HTML prototypes]
-  Start --> Feedback[Get structured feedback fast]
-  Start --> Control[Need data and infra control]
-  Upload --> SaaS[Use floop Server SaaS]
-  Upload --> SelfHost[Self-host floop Server]
-  Feedback --> SaaS
-  Control --> SelfHost
-  Control --> Enterprise[Request Enterprise license]
-```
-
-## How to Upload
-
-floop Server accepts any HTML prototype. Choose the upload path that fits your workflow:
-
-### Use Case 1: AI-Generated Prototypes (fdesign)
-
-Build with [fdesign](https://github.com/lijma/fdesign) — the AI-native prototype toolkit with design tokens, components, and journey checks. fdesign's agent skill automatically creates version containers and uploads via [floop-client](https://github.com/lijma/floop-client).
-
-```text
-fdesign build → floop-client upload → floop Server review
-```
-
-### Use Case 2: AI-Generated Decks (fppt)
-
-Build presentations with [fppt](https://github.com/lijma/fppt) — the AI-native deck toolkit with MECE outlines, themes, and authored presentation UI. fppt's agent skill packages decks and uploads via floop-client.
-
-```text
-fppt build → floop-client upload → floop Server review
-```
-
-### Use Case 3: Manual Upload
-
-Don't use fdesign or fppt? No problem. Upload any HTML prototype directly through the floop Server web UI or API:
-
-- **Web UI**: Create a project, drag-and-drop your HTML files, and share the review link.
-- **API**: Use the REST API to script uploads from any build pipeline — CI/CD, custom scripts, or other AI tools.
-
-```text
-Any HTML prototype → floop Server upload → share link → collect feedback
-```
-
-> **floop-client** is the CLI bridge for automated uploads. It's bundled with fdesign and fppt agent skills, but floop Server itself is artifact-agnostic — it reviews whatever HTML you give it.
-
-## Supported Scenarios
-
-| Scenario | Best fit |
-|---|---|
-| AI-generated UI review | Human review before the next agent iteration |
-| Design QA | Responsive, interaction, layout, and copy checks in a real browser |
-| Client review | Low-friction external review link |
-| Product and engineering review | Shared triage across PM, design, frontend, QA, and leadership |
-| Enterprise self-hosting | Prototype assets and feedback remain in your infrastructure |
-| Prototype version history | Feedback stays connected to the version that produced it |
 
 ## Enterprise License
 
@@ -201,7 +169,7 @@ Include the useful facts up front:
 
 ## Feedback Requests
 
-Open an issue when you want to discuss:
+Use [GitHub Issues](https://github.com/lijma/floop-server-doc/issues) for the following topics. Omit credentials, private URLs and user data.
 
 - Review workflow pain points.
 - Self-hosting requirements.
@@ -209,15 +177,3 @@ Open an issue when you want to discuss:
 - Prototype upload and preview needs.
 - Pricing, licensing, and trial questions.
 - Bugs or missing documentation.
-
-## Links
-
-- Public site: [https://floop-server.vercel.app](https://floop-server.vercel.app)
-- Docker Hub: [marvintalk/floop](https://hub.docker.com/r/marvintalk/floop)
-- Enterprise license: [marvincs2005@hotmail.com](mailto:marvincs2005@hotmail.com)
-
-### Ecosystem
-
-- Prototype toolkit: [fdesign](https://github.com/lijma/fdesign)
-- Deck toolkit: [fppt](https://github.com/lijma/fppt)
-- Review-loop CLI: [floop-client](https://github.com/lijma/floop-client)
