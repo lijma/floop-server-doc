@@ -1,5 +1,7 @@
 # First review challenge: a three-minute booking review
 
+[简体中文指南](README.zh-CN.md)
+
 This miniature, fictional HTML build is a safe starter artifact for testing a feedback loop. You can try it without your own app or SDK. No customer data, real booking, payments, network calls, or tracking.
 
 ## Try it
