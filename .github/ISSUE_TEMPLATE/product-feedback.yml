@@ -1,0 +1,71 @@
+name: "Product feedback / first try"
+description: "Tell us what you tried, what worked, or what got in the way."
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Floop. You can share feedback even if you only tried the demo or decided not to use it.
+        This is a public issue. Please use a fictional or sanitized example. Do not include private URLs, screenshots of real user data, tokens, credentials, or proprietary source code.
+  - type: dropdown
+    id: experience
+    attributes:
+      label: What did you try?
+      options:
+        - Homepage demo
+        - Static HTML or document review
+        - Live website review
+        - Web SDK
+        - Flutter SDK
+        - CLI or coding agent
+        - Self-hosting
+        - Looked at the product but did not try it
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to accomplish?
+      description: One or two sentences are enough. What would a successful outcome look like?
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did you get stuck?
+      options:
+        - Understanding what Floop does
+        - Account or project setup
+        - Publishing or sharing a version
+        - Leaving a comment or diagnostic report
+        - Reading evidence in the CLI
+        - Reproducing the issue
+        - Verifying or closing a fix
+        - No blocker; it worked
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened, or what is missing?
+      description: What worked, what was confusing, what didn't work, or what would you change?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or environment (optional)
+      description: For example, CLI 2.2.0, SDK 0.2.0, browser, or self-hosted release. No private project IDs needed.
+  - type: dropdown
+    id: next-use
+    attributes:
+      label: Would you try Floop again for a real project?
+      options:
+        - Yes
+        - Maybe, with a specific improvement
+        - Not for my workflow
+        - Too early to tell
+    validations:
+      required: false
