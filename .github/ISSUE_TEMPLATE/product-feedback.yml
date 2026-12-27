@@ -63,7 +63,7 @@ body:
     attributes:
       label: Would you try Floop again for a real project?
       options:
-        - Yes
+        - "Yes"
         - Maybe, with a specific improvement
         - Not for my workflow
         - Too early to tell
