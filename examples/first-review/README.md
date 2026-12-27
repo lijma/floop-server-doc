@@ -6,6 +6,8 @@ This miniature, fictional HTML build is a safe starter artifact for testing a fe
 
 ## Try it
 
+Prefer to review a live URL? [Open the hosted fictional build, v1](https://lijma.github.io/lijma/examples/floop-first-review/v1/), then use that HTTPS address when adding a live website version in Floop. The ZIP option below remains available.
+
 1. Download [booking-review-v1.zip](https://raw.githubusercontent.com/lijma/floop-server-doc/main/examples/first-review/booking-review-v1.zip). It contains one self-contained `index.html`. You can also download the [HTML source](https://raw.githubusercontent.com/lijma/floop-server-doc/main/examples/first-review/index.html) and view it locally.
 2. Open [Floop](https://floop-server.vercel.app/). Create a test project and upload the static ZIP as a version.
 3. Open the owner preview. If you have a reviewer, choose **Share** and send the review link to someone who has agreed to try it. If you are reviewing your own artifact, use it for a practice round, not as market evidence.

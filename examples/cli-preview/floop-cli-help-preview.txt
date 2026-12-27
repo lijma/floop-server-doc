@@ -1,0 +1,22 @@
+floop, version 2.2.0
+Usage: python -m floop.cli [OPTIONS] COMMAND [ARGS]...
+
+  floop-client — project/version upload and comment loop.
+
+Options:
+  --version  Show the version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  comments  List UI and SDK feedback with --version-id ID, or resolve an...
+  enable    Install the floop skill into an AI agent platform.
+  feedback  Manage in-app SDK reports and errors.
+  init      Initialize a floop-client workspace.
+  login     Authorize this CLI in your browser.
+  preview   Preview local floop projects and versions.
+  project   Alias for project commands.
+  projects  List, create, or select local floop projects.
+  resolve   Update a comment status after a new version addresses it.
+  review    Configure server access and upload local versions.
+  version   Alias for version commands.
+  versions  List or create local project versions.

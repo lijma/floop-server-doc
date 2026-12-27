@@ -6,6 +6,8 @@
 
 ## 开始练习
 
+也可以[打开虚构示例的在线 v1 版本](https://lijma.github.io/lijma/examples/floop-first-review/v1/)，将这个 HTTPS 地址添加到 Floop 的网站评审版本中。下方 ZIP 方式仍可使用。
+
 1. 下载 [booking-review-v1.zip](https://raw.githubusercontent.com/lijma/floop-server-doc/main/examples/first-review/booking-review-v1.zip)，其中只有一个独立的 `index.html`。也可以[下载 HTML 源文件](https://raw.githubusercontent.com/lijma/floop-server-doc/main/examples/first-review/index.html)在本地打开。
 2. 打开 [Floop](https://floop-server.vercel.app/)，创建测试项目，将静态 ZIP 上传为一个版本。
 3. 在项目预览中点击 **Share**，如有愿意参与的评审者，可以把分享链接发给对方。自己练习不等同于真实用户验证。
