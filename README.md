@@ -16,6 +16,8 @@ This repository is the public guide and [issue tracker](https://github.com/lijma
 
 ## Start a browser review
 
+No build handy? Try the [first review challenge](examples/first-review/README.md) with a downloadable fictional booking prototype and a concrete feedback task.
+
 1. Sign in to [Floop SaaS](https://floop-server.vercel.app) and create a project.
 2. Add a version. Choose static files for a reproducible build or an HTTPS URL for a running site.
 3. Open the owner preview. Choose **Share** to create or copy a project review link.
